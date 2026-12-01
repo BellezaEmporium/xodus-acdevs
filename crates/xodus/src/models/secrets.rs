@@ -19,8 +19,8 @@ pub enum TokenConversionError {
 
 impl Timestamp {
     /// Expiry instant advertised by the STS in the `wsu:Expires` field.
-    pub fn expires_at(&self) -> chrono::ParseResult<chrono::DateTime<chrono::Utc>> {
-        chrono::DateTime::parse_from_rfc3339(&self.expires).map(|t| t.with_timezone(&chrono::Utc))
+    pub fn expires_at(&self) -> Result<jiff::Timestamp, jiff::Error> {
+        self.expires.parse()
     }
 }
 
@@ -29,7 +29,7 @@ impl Token {
     ///
     /// Compact tokens embed their expiry in a binary format that is not
     /// parsed here, so they report `None` (treated as "unknown").
-    pub fn expires_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
+    pub fn expires_at(&self) -> Option<jiff::Timestamp> {
         match self {
             Token::Legacy(legacy) => legacy.lifetime.expires_at().ok(),
             Token::Compact(_) => None,

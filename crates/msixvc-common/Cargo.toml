@@ -6,7 +6,7 @@ rust-version = { workspace = true }
 
 [dependencies]
 tokio = { workspace = true }
-chrono = { workspace = true }
+jiff = { workspace = true }
 thiserror = { workspace = true }
 uuid = { workspace = true }
 typenum = { version = "1.20.1", features = ["const-generics"] }
@@ -14,7 +14,7 @@ generic-array = "1.4.5"
 bitflags = "2.13.2"
 num_enum = "0.7.6"
 async-trait = "0.1.92"
-bytes = "1.12.1"
+bytes = "1.12.2"
 
 [dev-dependencies]
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }

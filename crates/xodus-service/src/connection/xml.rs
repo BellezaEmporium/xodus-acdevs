@@ -64,10 +64,10 @@ pub async fn parse_message(
             .await;
 
             let ms_device_rps_token = device_token_resp.ok().and_then(|t| {
-                let expiry = chrono::DateTime::parse_from_rfc3339(&t.lifetime.expires).ok()?;
+                let expiry = t.lifetime.expires.parse::<jiff::Timestamp>().ok()?;
                 let converted: Token = t.try_into().ok()?;
                 match converted {
-                    Token::Compact(ms_device_token) => Some((ms_device_token, expiry.timestamp())),
+                    Token::Compact(ms_device_token) => Some((ms_device_token, expiry.as_second())),
                     _ => None,
                 }
             });
@@ -107,14 +107,14 @@ pub async fn parse_message(
                         }
                     }
                     let token = collection.security_tokens.remove(0);
-                    let expiry = chrono::DateTime::parse_from_rfc3339(&token.lifetime.expires)?;
+                    let expiry = token.lifetime.expires.parse::<jiff::Timestamp>()?;
                     let token: Token = token.try_into()?;
                     let Token::Compact(user_token) = token else {
                         return Ok(vec![]);
                     };
                     let payload = MSATokenResponse {
                         token: user_token,
-                        expiry: expiry.timestamp(),
+                        expiry: expiry.as_second(),
                         device_expiry: ms_device_rps_token.as_ref().map(|(_, r)| *r).unwrap_or(0),
                         device_rps: ms_device_rps_token
                             .map(|(t, _)| t)

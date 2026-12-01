@@ -16,20 +16,15 @@ impl GameLauncher {
                         .corner_radius(24.0),
                 );
             } else {
-                ui.allocate_ui(Vec2::splat(48.0), |ui| {
-                    ui.painter().circle_filled(
-                        ui.max_rect().center(),
-                        22.0,
-                        Color32::from_rgb(55, 57, 60),
-                    );
-                    ui.painter().text(
-                        ui.max_rect().center(),
-                        egui::Align2::CENTER_CENTER,
-                        "X",
-                        FontId::proportional(22.0),
-                        TEXT,
-                    );
-                });
+                let (rect, _) = ui.allocate_exact_size(Vec2::splat(48.0), egui::Sense::hover());
+                ui.painter().circle_filled(rect.center(), 22.0, Color32::from_rgb(55, 57, 60));
+                ui.painter().text(
+                    rect.center(),
+                    egui::Align2::CENTER_CENTER,
+                    "X",
+                    FontId::proportional(22.0),
+                    TEXT,
+                );
             }
 
             ui.add_space(8.0);

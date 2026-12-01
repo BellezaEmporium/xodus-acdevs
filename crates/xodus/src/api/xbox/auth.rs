@@ -30,6 +30,8 @@ pub async fn authenticate_xbox_user(
         },
     };
 
+    println!("Authenticating Xbox user with RPS ticket: {}", body.properties.rps_ticket);
+
     let resp = client
         .post("https://user.auth.xboxlive.com/user/authenticate")
         .header("Content-Type", "application/json")

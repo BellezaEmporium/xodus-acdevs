@@ -38,7 +38,7 @@ impl GameLauncher {
                         ui.add_space(12.0);
                         if ui.button(recent_title).clicked() {
                             self.selected_game = Some(last_played);
-                            self.page = Page::GameDetails;
+                            self.navigate(Page::GameDetails);
                         }
                     }
 

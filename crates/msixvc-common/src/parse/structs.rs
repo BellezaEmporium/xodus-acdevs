@@ -11,7 +11,6 @@ use super::{BinaryParse, BytesReader, EmptyReader};
 use std::cmp::{Ord, Ordering, PartialOrd};
 use std::fmt::{self, Debug, Display};
 
-use chrono::DateTime;
 use typenum::{U8, U16};
 use uuid::Uuid;
 
@@ -92,25 +91,29 @@ impl BinaryParse for Uuid {
 }
 
 /// Converts a Microsoft FILETIME (number of 100ns intervals since 1601-01-01 UTC)
-/// into a [`chrono::DateTime`]
+/// into a [`jiff::civil::DateTime`]
 #[inline]
-const fn microsoft_filetime(filetime: i64) -> DateTime<chrono::Utc> {
+fn microsoft_filetime(filetime: i64) -> jiff::civil::DateTime {
     // FILETIME counts 100ns intervals since 1601-01-01 UTC.
     // Unix time counts nanoseconds since 1970-01-01 UTC.
 
     /// Number of 100 nanoseconds between FILETIME epoch and Unix time
     const FILETIME_TO_UNIX: i64 = 116_444_736_000_000_000;
 
-    let unix_nanos = (filetime - FILETIME_TO_UNIX) * 100;
-    DateTime::from_timestamp_nanos(unix_nanos)
+    let unix_nanos = (filetime - FILETIME_TO_UNIX) as i128 * 100;
+
+    jiff::Timestamp::from_nanosecond(unix_nanos)
+        .unwrap()
+        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
+        .datetime()
 }
 
 /// A marker type that implements [`BinaryParse`] for parsing a Microsoft FILETIME
-/// into a [`chrono`]'s [`DateTime<Utc>`].
+/// into a [`jiff::civil::DateTime`].
 pub struct Filetime;
 
 impl BinaryParse for Filetime {
-    type Output = DateTime<chrono::Utc>;
+    type Output = jiff::civil::DateTime;
     type Size = U8;
 
     #[inline]

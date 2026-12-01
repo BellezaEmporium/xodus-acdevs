@@ -48,25 +48,19 @@ impl GameLauncher {
     }
 
     pub(crate) fn placeholder_page(&self, ui: &mut egui::Ui, title: &str, description: &str) {
-        ui.add_space(48.0);
-        ui.horizontal(|ui| {
-            ui.add_space(44.0);
-            ui.vertical(|ui| {
-                ui.label(
-                    RichText::new(title)
-                        .font(FontId::proportional(36.0))
-                        .strong()
-                        .color(TEXT),
-                );
-                ui.add_space(8.0);
-                ui.label(RichText::new(description).size(16.0).color(MUTED));
-                ui.add_space(24.0);
-                ui.label(
-                    RichText::new("This page is connected to the navigation; its data view can be added next.")
-                        .size(13.0)
-                        .color(Color32::from_rgb(100, 102, 106)),
-                );
-            });
-        });
+        ui.label(
+            RichText::new(title)
+                .font(FontId::proportional(36.0))
+                .strong()
+                .color(TEXT),
+        );
+        ui.add_space(8.0);
+        ui.label(RichText::new(description).size(16.0).color(MUTED));
+        ui.add_space(24.0);
+        ui.label(
+            RichText::new("This page is connected to the navigation; its data view can be added next.")
+                .size(13.0)
+                .color(Color32::from_rgb(100, 102, 106)),
+        );
     }
 }

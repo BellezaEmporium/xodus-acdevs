@@ -21,7 +21,7 @@ pub struct UserAuthProperties {
 #[derive(Debug, Deserialize, Serialize, Clone)]
 #[serde(rename_all = "PascalCase")]
 pub struct XstsResponse {
-    pub not_after: chrono::DateTime<chrono::Utc>,
+    pub not_after: jiff::Timestamp,
     pub token: String,
     display_claims: DisplayClaims,
 }
@@ -60,6 +60,12 @@ impl XstsResponse {
             .xui
             .first()
             .map(|claim| claim.uhs.as_str())
+    }
+    pub fn gamertag(&self) -> Option<&str> {
+        self.display_claims
+            .xui
+            .first()
+            .and_then(|claim| claim.gtg.as_deref())
     }
 }
 

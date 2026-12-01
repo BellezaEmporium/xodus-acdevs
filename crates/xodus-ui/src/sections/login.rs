@@ -3,9 +3,7 @@ use std::sync::mpsc::TryRecvError;
 use std::{sync::mpsc, thread};
 
 use crate::app::GameLauncher;
-use crate::models::session::{Session, User};
-use crate::sections::Page;
-use crate::services::assets::load_texture;
+use crate::services::account;
 use crate::services::cli::run_cli_login;
 use crate::state::auth::AuthState;
 use crate::theme::{BG, MUTED, TEXT};
@@ -19,7 +17,7 @@ impl GameLauncher {
 
         // Full-screen background
         if let Some(texture) = &self.login_background {
-            let image_size = texture.size_vec2();
+            let image_size = texture.resolution_vec2();
             let image_aspect = image_size.x / image_size.y;
             let view_aspect = rect.width() / rect.height();
 
@@ -192,18 +190,13 @@ impl GameLauncher {
         self.login_result = None;
         match result {
             Ok(()) => {
-                let avatar = load_texture(ctx, "avatar", "assets/avatar.jpg");
-                let user = User {
-                    // TokenManager should supply the actual gamertag once wired into this crate.
-                    username: "Xbox account".to_owned(),
-                    avatar,
-                };
-                self.user = Some(user.clone());
-                self.auth = AuthState::LoggedIn(Session {
-                    user: Some(user),
-                    token: None,
-                });
-                self.page = Page::Home;
+                // `xodus-cli login` stored the account in the keychain; read it back.
+                let account_name = self
+                    .tokens
+                    .as_ref()
+                    .and_then(account::stored_account)
+                    .unwrap_or_else(|| "Xbox account".to_owned());
+                self.sign_in(account_name, ctx);
             }
             Err(message) => self.auth = AuthState::Error(message),
         }

@@ -72,5 +72,16 @@ impl GameLauncher {
             };
             ui.label(RichText::new(message).color(color));
         }
+
+        ui.add_space(28.0);
+        ui.label(RichText::new("Account").strong().color(TEXT));
+        let account = self
+            .user
+            .as_ref()
+            .map_or("Xbox account", |user| user.username.as_str());
+        ui.label(RichText::new(format!("Signed in as {account}")).color(MUTED));
+        if ui.button("Log out").clicked() {
+            self.log_out();
+        }
     }
 }

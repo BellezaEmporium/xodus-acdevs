@@ -7,11 +7,11 @@ rust-version = "1.98.0"
 
 [workspace.dependencies]
 base64 = "0.23.1"
-chrono = "0.4.45"
+jiff = "1.0.3"
 reqwest = { version = "0.13.5", features = ["json", "stream"] }
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["full", "tracing"] }
-uuid = "1.29.0"
+uuid = "1.29.3"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 console-subscriber = "0.5.0"

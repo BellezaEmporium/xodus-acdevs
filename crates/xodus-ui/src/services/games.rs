@@ -38,6 +38,7 @@ pub fn discover_games(root: &Path) -> std::io::Result<Vec<Game>> {
             .into_owned();
         let mut executable = None;
         let mut provider = GameProvider::Xodus;
+        let mut cover = None;
         if let Some(manifest) = manifest {
             for line in manifest.lines() {
                 let Some((key, value)) = line.split_once('=') else {
@@ -46,6 +47,7 @@ pub fn discover_games(root: &Path) -> std::io::Result<Vec<Game>> {
                 match key.trim() {
                     "title" if !value.trim().is_empty() => title = value.trim().to_owned(),
                     "provider" => provider = GameProvider::from_manifest(value),
+                    "cover" if !value.trim().is_empty() => cover = Some(value.trim().to_owned()),
                     "executable" if !value.trim().is_empty() => {
                         executable = Some(value.trim().to_owned());
                     }
@@ -58,6 +60,7 @@ pub fn discover_games(root: &Path) -> std::io::Result<Vec<Game>> {
             title,
             executable,
             provider,
+            cover,
         });
     }
 

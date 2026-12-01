@@ -9,6 +9,7 @@ pub struct Game {
     pub(crate) title: String,
     pub(crate) executable: Option<String>,
     pub(crate) provider: GameProvider,
+    pub(crate) cover: Option<String>,
 }
 
 #[derive(Clone, PartialEq, Eq)]

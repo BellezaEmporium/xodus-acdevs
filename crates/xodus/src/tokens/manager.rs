@@ -101,7 +101,7 @@ impl TokenManager {
         let token = self.get_device_sts_token()?;
         if token
             .expires_at()
-            .is_some_and(|expiry| expiry <= chrono::Utc::now())
+            .is_some_and(|expiry| expiry <= jiff::Timestamp::now())
         {
             return Err(TokenStoreError::Expired);
         }
@@ -153,8 +153,7 @@ impl TokenManager {
         let Ok(bytes) = serde_json::to_vec(token) else {
             return;
         };
-        let remaining = (token.not_after - chrono::Utc::now())
-            .to_std()
+        let remaining = std::time::Duration::try_from(token.not_after - jiff::Timestamp::now())
             .unwrap_or(std::time::Duration::ZERO);
         let _ = self
             .ephemeral

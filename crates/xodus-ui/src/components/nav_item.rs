@@ -19,7 +19,7 @@ impl GameLauncher {
         let response = ui.allocate_response(Vec2::new(ui.available_width(), 48.0), Sense::click());
 
         if response.clicked() {
-            self.page = page;
+            self.navigate(page);
             if page == Page::Library {
                 self.refresh_library();
             }
@@ -53,7 +53,7 @@ impl GameLauncher {
             |ui| {
                 ui.horizontal_centered(|ui| {
                     ui.add_space(8.0);
-                    if !self.svg_icon(ui, icon_path, Vec2::splat(20.0)) {
+                    if !self.svg_icon(ui, icon_path, Vec2::splat(20.0), color) {
                         ui.label(
                             RichText::new(fallback_icon)
                                 .font(FontId::proportional(21.0))
@@ -71,12 +71,12 @@ impl GameLauncher {
         );
     }
 
-    pub(crate) fn svg_icon(&self, ui: &mut egui::Ui, path: &str, size: Vec2) -> bool {
+    pub(crate) fn svg_icon(&self, ui: &mut egui::Ui, path: &str, size: Vec2, tint: Color32) -> bool {
         let Some(texture) = self.icons.get(path) else {
             return false;
         };
 
-        ui.add(Image::new(texture).fit_to_exact_size(size));
+        ui.add(Image::new(texture).fit_to_exact_size(size).tint(tint));
         true
     }
 }
