@@ -23,15 +23,18 @@ pub async fn get_license(
         .get_user_sts_token()
         .map_err(|e| format!("could not read user STS token: {e}"))?;
     let Token::Legacy(legacy) = user_token else {
-        return Err("Unspported user token".to_string());
+        return Err("Unsupported user token".to_string());
     };
+    // uaid can be randomized, RST2 will still reply with it.
+    let uaid = uuid::Uuid::new_v4().to_string();
+    let uaid_str = uaid.as_str();
 
     let ms_device_token = xodus::api::live::exchange_device_token(
         client,
         dev_token.clone(),
         "{d6d5a677-0872-4ab0-9442-bb792fce85c5}".to_string(),
-        "www.microsoft.com".to_owned(),
-        Some(soap::PolicyReference::mbi_ssl()),
+        format!("scope=service::www.microsoft.com::mbi_ssl&uaid={}&clientid={}&ssoappgroup=none", uaid_str, "{d6d5a677-0872-4ab0-9442-bb792fce85c5}"),
+        Some(soap::PolicyReference::token_broker()),
     )
     .await
     .unwrap();
@@ -45,12 +48,12 @@ pub async fn get_license(
         Some("Silent".to_string()),
         "{d6d5a677-0872-4ab0-9442-bb792fce85c5}".to_string(),
         &[(
-            "www.microsoft.com".to_owned(),
-            Some(soap::PolicyReference::mbi_ssl()),
+            format!("scope=service::www.microsoft.com::mbi_ssl&uaid={}&clientid={}&ssoappgroup=none", uaid_str, "{d6d5a677-0872-4ab0-9442-bb792fce85c5}"),
+            Some(soap::PolicyReference::token_broker()),
         )],
     )
     .await
-    .map_err(|e| format!("failed to get ms user token: {e}"))?;
+    .expect("Failed to get ms user token");
 
     let ms_device_token: Token = ms_device_token
         .try_into()

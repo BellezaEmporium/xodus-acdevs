@@ -6,7 +6,7 @@ use crate::api::xbox::error::AuthError;
 
 pub struct XblAuth {
     pub uhs: String,
-    pub xuid: String,
+    pub xuid: Option<String>,
     pub token: String,
 }
 
@@ -26,11 +26,11 @@ pub async fn authenticate_xbox_user(
         properties: UserAuthProperties {
             auth_method: "RPS".to_string(),
             site_name: "user.auth.xboxlive.com".to_string(),
-            rps_ticket,
+            rps_ticket: rps_ticket.strip_prefix("d=")
+            .expect("Invalid RPS ticket format")
+            .to_string(), // WHY DID YOU HAVE TO DO THIS FOR GOD'S SAKE
         },
     };
-
-    println!("Authenticating Xbox user with RPS ticket: {}", body.properties.rps_ticket);
 
     let resp = client
         .post("https://user.auth.xboxlive.com/user/authenticate")
@@ -79,10 +79,7 @@ pub fn get_xsts_auth_header(xsts: XstsResponse) -> Result<XblAuth, AuthError> {
             .user_hash()
             .ok_or(AuthError::MissingClaim("uhs"))?
             .to_owned(),
-        xuid: xsts
-            .xuid()
-            .ok_or(AuthError::MissingClaim("xid"))?
-            .to_owned(),
+        xuid: xsts.xuid().map(|s| s.to_owned()),
         token: xsts.token.clone(),
     })
 }

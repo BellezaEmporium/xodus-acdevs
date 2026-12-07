@@ -111,7 +111,7 @@ fn game_card(
         match covers.get(source) {
             Cover::Ready(texture) => {
                 // Fill the card and crop the overflow, so any art ratio looks right.
-                let texture_size = texture.size_vec2();
+                let texture_size = texture.resolution_vec2();
                 let scale = (cover_rect.width() / texture_size.x)
                     .max(cover_rect.height() / texture_size.y);
                 let uv = Rect::from_center_size(

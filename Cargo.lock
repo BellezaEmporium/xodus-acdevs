@@ -4886,7 +4886,6 @@ dependencies = [
 name = "msixvc-common"
 version = "0.1.0"
 dependencies = [
- "async-trait",
  "bitflags 2.13.2",
  "bytes",
  "clap",

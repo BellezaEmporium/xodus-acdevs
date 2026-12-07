@@ -91,7 +91,7 @@ pub async fn get_license_token(
         .header("Authorization", device_ms_token)
         .header(
             "user-agent",
-            "XboxLm-PC/Microsoft.GamingServices_32.107.4002.0_x64__8wekyb3d8bbwe",
+            "XboxLm-PC/Microsoft.GamingServices_37.114.26001.0_x64__8wekyb3d8bbwe",
         )
         .json(&LicenseTokenRequest {
             parent_product_id,

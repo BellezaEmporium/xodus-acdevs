@@ -116,7 +116,7 @@ impl GameLauncher {
         if let Some(source) = game.cover.as_deref()
             && let Cover::Ready(texture) = self.covers.get(source)
         {
-            let size = texture.size_vec2();
+            let size = texture.resolution_vec2();
             let scale = (cover_rect.width() / size.x).max(cover_rect.height() / size.y);
             let uv = Rect::from_center_size(
                 egui::pos2(0.5, 0.5),

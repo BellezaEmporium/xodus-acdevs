@@ -19,7 +19,7 @@ impl<'a> RSTRequest<'a> {
         tracing::trace!("Making RST2.srf request");
         let response = client
         .post("https://login.live.com/RST2.srf")
-        .header("User-Agent", "MSAWindows/55 (OS 10.0.26100.0.0 ge_release; IDK 10.0.26100.5074 ge_release; Cfg 16.000.29325.00; Test 0)")
+        .header("User-Agent", "MSAWindows/55 (OS 10.0.26200.0.0 ge_release; IDK 10.0.26100.8737 ge_release; Cfg 16.000.29325.00; Test 0)")
         .header("Content-Type", "application/soap+xml")
         .header("Host", "login.live.com")
         .body(self.signed_xml)
